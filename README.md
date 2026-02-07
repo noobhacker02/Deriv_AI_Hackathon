@@ -11,6 +11,11 @@
 
 ## 🎥 Live Demo
 <img width="1010" height="908" alt="image" src="https://github.com/user-attachments/assets/90248b7e-351d-4c9a-b6c1-80a513c7bf6e" />
+<img width="1219" height="910" alt="image" src="https://github.com/user-attachments/assets/615775ae-ec56-4b05-bb8f-f3f4bbf292e1" />
+<img width="607" height="857" alt="image" src="https://github.com/user-attachments/assets/d8c2ca68-c256-42f6-859f-d7b8b7f130a4" />
+<img width="836" height="717" alt="image" src="https://github.com/user-attachments/assets/0aa67cef-0c3a-4eb0-b2db-fab3616f835b" />
+<img width="1185" height="895" alt="image" src="https://github.com/user-attachments/assets/3c018b25-ff0f-4933-9a2e-e76326bf856f" />
+
 
 *(Click the image below to watch the system in action)*
 

@@ -1,254 +1,178 @@
-# 🛡️ Deriv Regulatory Radar
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white) ![Google Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=google&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+---
 
-**AI-Powered DFSA Compliance Checker for Financial Advertisements**
+# 🛡️ Deriv Regulatory Radar v3.1
 
-Automate compliance checking with 91% faster time-to-market. Extract rules from PDFs, scan advertisements, detect violations, and generate compliant versions—all in seconds.
+### AI-Powered DFSA Compliance & Auto-Remediation System
+
+> **"From 3 weeks of legal review to 30 seconds of AI automation."**
 
 ---
 
-## 🚀 Quick Start (Local Development)
+## 🎥 Live Demo
+<img width="1010" height="908" alt="image" src="https://github.com/user-attachments/assets/90248b7e-351d-4c9a-b6c1-80a513c7bf6e" />
+
+*(Click the image below to watch the system in action)*
+
+---
+
+## ⚡ The Problem vs. The Solution
+
+| The Old Way (Manual) | 🛡️ The Deriv Radar Way (AI) |
+| --- | --- |
+| ❌ **Slow:** Legal review takes 5-15 days. | ✅ **Instant:** Full audit in < 5 seconds. |
+| ❌ **Static:** Rules are stuck in PDFs/emails. | ✅ **Dynamic:** Ingests PDFs & learns rules instantly. |
+| ❌ **Binary:** Just says "Rejected". | ✅ **Generative:** Auto-rewrites ads to be compliant. |
+| ❌ **Costly:** High operational & legal fees. | ✅ **Scalable:** $0 marginal cost per check. |
+
+---
+
+## 🧪 Test Scenarios & Expected Results
+
+We have calibrated the system with 3 specific test cases to demonstrate accuracy, edge-case handling, and false-positive prevention.
+
+### 1️⃣ The "High Risk" Ad (FAIL)
+
+<img width="800" height="600" alt="test_ad_HIGH_RISK" src="https://github.com/user-attachments/assets/d0b3a06d-a248-4304-aa3b-d3205126070c" />
+
+
+*An aggressive marketing asset promising the impossible.*
+
+* **Input:** `test_ad_HIGH_RISK.png`
+* **Triggers:** "Guaranteed Profits", "Zero Risk", "100% Success".
+* **Violations Detected (3-5):**
+  
+**COB 6.12.1:** Use of "Risk Free" or "Zero Risk" is prohibited.
+
+**COB 6.12.3:** Profit guarantees are strictly forbidden.
+
+**COB 3.2.4:** Cannot describe investment as "guaranteed" without legal arrangement.
+
+
+* **🚨 Severity:** **HIGH**
+* **🤖 Auto-Fix Action:** Rewrites claims to "Potential Returns" and adds high-risk disclaimers.
+
+### 2️⃣ The "Crypto" Ad (WARNING)
+<img width="800" height="600" alt="test_ad_2_crypto" src="https://github.com/user-attachments/assets/a2ce470e-16c6-4ee4-b5e0-6e77da859bd4" />
+
+*A crypto asset promotion missing specific mandatory disclosures.*
+
+* **Input:** `test_ad_CRYPTO_NO_WARNING.png`
+* **Triggers:** Mentions "Bitcoin", "Crypto", but lacks specific COB 15.3.2 text.
+* **Violations Detected (1-2):**
+  
+**COB 15.3.2:** Missing mandatory warning: "Crypto assets are highly volatile and unregulated.".
+
+
+* **⚠️ Severity:** **MEDIUM**
+
+**🤖 Auto-Fix Action:** Keeps the creative text but appends the exact legal warning required by DFSA COB 15.3.2.
+
+### 3️⃣ The "Generic" Ad (PASS)
+<img width="800" height="600" alt="test_ad_GENERIC" src="https://github.com/user-attachments/assets/f804b012-79c0-4af3-98dd-0c10a2a871f5" />
+
+*A standard brand awareness ad with no financial claims.*
+
+* **Input:** `test_ad_GENERIC.png`
+* **Triggers:** "Financial Services", "Consultation".
+* **Violations Detected (0):**
+* System correctly identifies this as a "General Communication".
+
+
+* **Smart Check:** Does *not* flag missing crypto warnings because no crypto is mentioned.
+
+
+* **✅ Severity:** **NONE** (Clean)
+
+---
+
+## 📸 UI Showcase
+
+### Dashboard & Violation Detection
+
+### AI Auto-Remediation (Before & After)
+
+---
+
+## 🛠️ Installation & Setup
 
 ### Prerequisites
-- Python 3.10+
-- Git
 
-### Step 1: Clone Repository
+* Python 3.10+
+* Google Gemini API Key (Free)
+
+### 1. Clone & Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/deriv-radar.git
+git clone https://github.com/your-username/deriv-radar.git
 cd deriv-radar
-```
-
-### Step 2: Install Dependencies
-
-```bash
 pip install -r requirements.txt
+
 ```
 
-### Step 3: Set Up Environment Variables
+### 2. Configure Environment
+
+Create a `.env` file or set your key directly:
 
 ```bash
-# Copy the example file
-cp .env.example .env
+# Mac/Linux
+export GEMINI_API_KEY="AIzaSy..."
 
-# Edit .env and add your API keys
-nano .env
+# Windows
+set GEMINI_API_KEY=AIzaSy...
+
 ```
 
-**Required API Keys:**
-- **Gemini API** (for AI rule extraction and auto-fix): https://makersuite.google.com/app/apikey
-- **Mistral API** (for vision/OCR): https://console.mistral.ai/
-
-### Step 4: Run the Application
+### 3. Run the Application
 
 ```bash
-python app.py
+python api_server.py
+
 ```
 
-Open your browser and go to: **http://localhost:5000**
+> The server will start at `http://127.0.0.1:5000`
 
 ---
 
-## 📦 Deployment to Render (Free Hosting)
+## 🧠 System Architecture
 
-### Step 1: Push to GitHub
+```mermaid
+graph LR
+    A[User Uploads Ad] --> B(OCR & Vision Analysis);
+    C[Admin Uploads PDF] --> D(Rule Extraction Engine);
+    D --> E{Vector Database};
+    B --> F{Compliance Engine};
+    E --> F;
+    F -->|Violations Found| G[Generative AI Rewrite];
+    F -->|Clean| H[Pass Certificate];
+    G --> I[Compliant Image/Text];
 
-```bash
-# Initialize git (if not already done)
-git init
-
-# Add all files
-git add .
-
-# Commit
-git commit -m "Initial commit - Deriv Regulatory Radar"
-
-# Create repository on GitHub, then:
-git remote add origin https://github.com/YOUR_USERNAME/deriv-radar.git
-git branch -M main
-git push -u origin main
-```
-
-### Step 2: Deploy on Render
-
-1. Go to **https://dashboard.render.com** and sign up
-2. Click **"New +"** → **"Web Service"**
-3. Connect your GitHub account
-4. Select the `deriv-radar` repository
-5. Configure:
-   - **Name**: `deriv-radar` (or any name you want)
-   - **Runtime**: `Python 3`
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `gunicorn app:app`
-   - **Instance Type**: `Free`
-
-6. **Add Environment Variables** (click "Advanced" → "Add Environment Variable"):
-   - `GEMINI_API_KEY_1` = `your_gemini_key_here`
-   - `GEMINI_API_KEY_2` = `your_second_gemini_key_here` (optional)
-   - `MISTRAL_API_KEY_1` = `your_mistral_key_here`
-   - `MISTRAL_API_KEY_2` = `your_second_mistral_key_here` (optional)
-
-7. Click **"Create Web Service"**
-
-Render will build and deploy your app. You'll get a URL like: `https://deriv-radar.onrender.com`
-
----
-
-## 📁 Project Structure
-
-```
-deriv-radar/
-├── app.py                  # Main Flask application
-├── requirements.txt        # Python dependencies
-├── Procfile               # Deployment configuration
-├── .env.example           # Environment variables template
-├── module_slicer.py       # PDF text extraction
-├── module_chunker.py      # Rule chunking
-├── module_ai.py           # AI rule extraction
-├── templates/
-│   └── index.html         # Frontend application
-├── static/
-│   └── favicon.svg        # Favicon
-├── uploads/               # Temporary file storage
-└── rules_db/              # Rules database (JSON)
 ```
 
 ---
 
-## 🔧 Features
+## 📚 Regulatory Knowledge Base
 
-### 1. **Extract Rules from PDF**
-- Upload DFSA COB rulebook
-- AI automatically extracts 142+ compliance rules
-- Saves to database for future checks
+The system is currently trained on the **DFSA Conduct of Business (COB)** module:
+**Section 3.2:** Communications & Financial Promotions.
 
-### 2. **Check Advertisement Compliance**
-- Upload ad image (PNG, JPG, WebP)
-- AI extracts text via OCR (Mistral Vision)
-- Checks against all active rules
-- Displays violations with recommendations
+**Section 6.12:** Prohibited Terms (Risk Free, Urgency).
 
-### 3. **AI Auto-Fix**
-- Automatically rewrites violating text
-- Preserves core message while ensuring compliance
-- Powered by Gemini 1.5 Flash
+**Section 15.3:** Crypto Asset Marketing.
 
-### 4. **Manage Rules**
-- View all active rules
-- Delete outdated rules
-- Real-time metrics dashboard
+[Uploading DFSA_COB_DEMO_MODULE.pdf…]()
+[Uploading DFSA_COB_TEST_MODULE.pdf…]()
+
 
 ---
 
-## 🎨 Technology Stack
-
-- **Backend**: Python Flask
-- **Frontend**: Vanilla JavaScript, HTML5, CSS3
-- **AI Models**:
-  - **Gemini 1.5 Flash** (rule extraction, auto-fix)
-  - **Mistral Pixtral** (vision/OCR)
-- **Deployment**: Render (free tier)
-- **Database**: JSON file storage
-
 ---
 
-## 📊 Business Metrics
+## 🚀 Deployment & Credits
 
-- **91% Faster** time-to-market
-- **$2.6M** annual value created
-- **7,694% ROI** in Year 1
-- **142+ DFSA rules** covered
-- **$0/month** operating costs
+**Built for the Deriv Hackathon 2026**
 
----
-
-## 🐛 Troubleshooting
-
-### Issue: "No API keys configured"
-**Solution**: Make sure you've added your API keys to `.env` (local) or Render environment variables (production).
-
-### Issue: "Failed to extract text from image"
-**Solution**: Ensure `MISTRAL_API_KEY_1` is set correctly. Check your Mistral API quota.
-
-### Issue: Port already in use
-**Solution**: Change the port in `.env`:
-```bash
-PORT=8000
-```
-
-### Issue: Render deployment fails
-**Solution**: Check the build logs. Make sure:
-- `requirements.txt` is in the root directory
-- `Procfile` exists with correct command
-- Environment variables are set
+Made with ❤️ and Python by **Team TFN** 🔴⚪
+*Turning compliance into code.* 🦾
 
 ---
-
-## 📝 Git Commands (Quick Reference)
-
-### Initial Setup
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/deriv-radar.git
-git push -u origin main
-```
-
-### Making Changes
-```bash
-git add .
-git commit -m "Description of changes"
-git push
-```
-
-### Check Status
-```bash
-git status
-git log --oneline
-```
-
----
-
-## 🔐 Security Notes
-
-- **Never commit `.env` file** to GitHub (it's in `.gitignore`)
-- API keys should only be in:
-  - Local `.env` file (for development)
-  - Render environment variables (for production)
-- Always use environment variables, never hardcode keys
-
----
-
-## 📧 Support
-
-For issues or questions:
-- Create an issue on GitHub
-- Email: team@derivradar.com
-
----
-
-## 📄 License
-
-MIT License - feel free to use for your projects!
-
----
-
-## 🎯 Roadmap
-
-### ✅ Completed (Q1 2026)
-- Core PDF rule extraction
-- Single ad compliance check
-- Generative auto-fix
-- Basic dashboard
-
-### 🔄 Planned (Q2-Q3 2026)
-- Multi-regulator support (FCA, SEC, MAS)
-- Google Ads API integration
-- Competitor benchmarking
-- Slack/Teams notifications
-
----
-
-**Built with ❤️ by Team TFN**

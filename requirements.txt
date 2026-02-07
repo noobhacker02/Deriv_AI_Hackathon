@@ -1,0 +1,22 @@
+# Deriv Regulatory Radar - Production Dependencies
+# NO OpenAI - Uses Gemini + Mistral instead
+
+# Core Framework
+Flask==3.0.0
+Flask-CORS==4.0.0
+
+# PDF Processing
+pdfplumber==0.11.0
+
+# Google Gemini API
+google-generativeai>=0.3.0
+
+# HTTP requests (for Mistral Vision direct API)
+requests>=2.31.0
+
+# Web Server (for production)
+gunicorn==21.2.0
+
+# Utilities
+Werkzeug==3.0.1
+python-dotenv==1.0.0
